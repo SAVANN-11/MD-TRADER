@@ -1279,3 +1279,177 @@ a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-ra
 @media (max-width: 768px) {
   .industries-grid { grid-template-columns: 1fr !important; }
 }
+
+/* ============================================
+   SEO & MOBILE RESPONSIVENESS FIXES
+   ============================================ */
+
+/* Global overflow fix */
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Fix all containers */
+* { max-width: 100%; }
+
+/* ============ STICKY MOBILE CTA ============ */
+.sticky-mobile-cta {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 998;
+  background: white;
+  border-top: 1px solid var(--gray);
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.12);
+  padding: 10px 16px;
+  gap: 10px;
+}
+.sticky-cta-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 8px;
+  border-radius: 12px;
+  font-family: var(--font);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: var(--transition);
+  letter-spacing: 0.3px;
+}
+.sticky-cta-btn i { font-size: 1.1rem; }
+.sticky-call {
+  background: rgba(13,110,253,0.08);
+  color: var(--blue);
+  border: 1.5px solid rgba(13,110,253,0.2);
+}
+.sticky-whatsapp {
+  background: linear-gradient(135deg, var(--green), var(--green-dark));
+  color: white;
+}
+.sticky-quote {
+  background: var(--navy);
+  color: white;
+}
+.sticky-cta-btn:hover { transform: translateY(-2px); }
+
+@media (max-width: 768px) {
+  .sticky-mobile-cta { display: flex; }
+  /* Add bottom padding so content not hidden behind sticky bar */
+  body { padding-bottom: 80px; }
+  .float-whatsapp { bottom: 90px; }
+}
+
+/* ============ MOBILE OVERFLOW FIXES ============ */
+
+/* Hero section */
+@media (max-width: 768px) {
+  .hero { min-height: 100svh; }
+  .hero-inner { overflow: hidden; }
+  .hero-float-card { display: none; }
+}
+
+/* About section white gap fix */
+@media (max-width: 768px) {
+  .about-inner { overflow: hidden; padding: 0 4px; }
+  .about-img-block { width: 100%; max-width: 100%; }
+  .about-img-main { width: 100%; max-width: 100%; }
+  .about-stat-card { position: relative; bottom: auto; right: auto; margin-top: 16px; display: inline-block; }
+}
+
+/* Products page mobile */
+@media (max-width: 900px) {
+  [id="bubble-roll"] > div,
+  [id="stretch-film"] > div,
+  [id="epe-foam"] > div,
+  [id="packing-tape"] > div,
+  [id="corrugated"] > div {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+}
+
+/* Footer fix */
+@media (max-width: 480px) {
+  .footer { overflow: hidden; }
+  .footer-grid { overflow: hidden; }
+  .footer-contact-item { flex-wrap: wrap; }
+  .footer-contact-item a { word-break: break-all; }
+}
+
+/* Trust bar mobile */
+@media (max-width: 480px) {
+  .trust-bar-inner {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .trust-stat { flex-direction: column; text-align: center; align-items: center; }
+}
+
+/* Blog layout mobile */
+@media (max-width: 768px) {
+  .blog-layout { grid-template-columns: 1fr !important; }
+  .blog-grid { grid-template-columns: 1fr !important; }
+}
+
+/* Inquiry form mobile */
+@media (max-width: 480px) {
+  .inquiry-section { overflow: hidden; }
+  .inquiry-form-box { margin: 0; border-radius: 16px; }
+}
+
+/* Map section */
+@media (max-width: 480px) {
+  .map-section { overflow: hidden; }
+}
+
+/* Industries page */
+@media (max-width: 480px) {
+  .industries-grid { grid-template-columns: 1fr !important; }
+  [style*="grid-template-columns: repeat(2,1fr)"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ============ TRUST STAT NUM SIZE FIX ============ */
+@media (max-width: 480px) {
+  .trust-stat-num { font-size: 1rem; }
+  .trust-stat-label { font-size: 0.7rem; }
+}
+
+/* ============ CONTACT PAGE GRID FIX ============ */
+@media (max-width: 768px) {
+  [style*="grid-template-columns:1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+  [style*="grid-template-columns: 1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ============ NAV OVERFLOW FIX ============ */
+.nav { overflow: visible; }
+@media (max-width: 768px) {
+  .nav-links { width: 100%; box-sizing: border-box; }
+  .nav-link { box-sizing: border-box; }
+}
+
+/* ============ PAGE HERO MOBILE ============ */
+@media (max-width: 480px) {
+  .page-hero { padding: 120px 0 56px; overflow: hidden; }
+  .page-hero-title { font-size: clamp(1.6rem,8vw,2.2rem); }
+}
+
+/* ============ SECTION OVERFLOW PREVENTION ============ */
+.section, .trust-bar, .cta-banner, .map-section,
+.inquiry-section, .footer, .page-hero {
+  overflow-x: hidden;
+}
